@@ -1,0 +1,11 @@
+# Dépendances du dashboard (Streamlit Community Cloud lit ce fichier)
+streamlit>=1.52
+plotly>=5.18
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+lightgbm>=4.0
+pyarrow>=14
+pyyaml>=6
+joblib>=1.3

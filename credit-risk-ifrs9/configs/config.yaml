@@ -1,0 +1,47 @@
+# Configuration centrale du projet credit-risk-ifrs9
+paths:
+  raw_csv: data/raw/accepted_2007_to_2018Q4.csv   # Kaggle: wordsforthewise/lending-club (.csv ou .csv.gz)
+  raw_dir: data/raw
+  processed: data/processed
+  artifacts: artifacts
+  models: models
+  docs: docs
+
+data:
+  term_months: 36              # entrainement/validation sur prets 36 mois (issues observables)
+  portfolio_term: 36           # perimetre du portefeuille ECL
+  train_vintages: [2012, 2014] # millesimes d'entrainement
+  oot_vintages: [2015, 2015]   # millesime de validation out-of-time
+  reporting_date: "2018-12-31" # date d'arrete IFRS 9 (photo du fichier Lending Club)
+  default_statuses: ["Charged Off", "Default"]
+  good_statuses: ["Fully Paid"]
+  live_statuses: ["Current", "In Grace Period", "Late (16-30 days)", "Late (31-120 days)", "Default"]
+
+scorecard:
+  n_bins: 8
+  min_iv: 0.02
+  base_score: 600
+  pdo: 50          # points pour doubler les odds
+  base_odds: 50    # odds good:bad au score de base
+  C: 1.0
+
+ecl:
+  primary_pd_model: scorecard   # scorecard | gbm
+  horizon_months: 60
+  stage2_statuses: ["In Grace Period", "Late (16-30 days)", "Late (31-120 days)"]
+  stage3_statuses: ["Default", "Charged Off"]
+  sicr_relative_pd: 2.0         # hausse relative de PD declenchant le stage 2
+  min_pd: 0.0001
+  max_pd: 0.99
+
+stress:
+  # Parametres ILLUSTRATIFS (pas d'ajustement sur une serie macro reelle)
+  beta_per_unemployment_pt: 0.15   # choc sur le logit de la PD par point de chomage
+  scenarios:
+    baseline: {weight: 0.50, unemployment_delta: 0.0, lgd_addon: 0.00}
+    adverse:  {weight: 0.30, unemployment_delta: 2.0, lgd_addon: 0.05}
+    severe:   {weight: 0.20, unemployment_delta: 5.0, lgd_addon: 0.10}
+
+sample:
+  max_portfolio_rows: 50000   # taille de l'echantillon exporte pour le dashboard
+  seed: 42

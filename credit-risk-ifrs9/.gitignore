@@ -1,0 +1,24 @@
+# Données (volumineuses) : seuls les agrégats de artifacts/ et les modèles légers sont versionnés
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/raw/README.md
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Suivi d'expériences
+mlruns/
+
+# OS / éditeurs
+.DS_Store
+.idea/
+.vscode/

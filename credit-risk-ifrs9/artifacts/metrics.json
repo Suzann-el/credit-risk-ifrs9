@@ -1,0 +1,227 @@
+{
+  "version": "0.1.0",
+  "data": {
+    "source": "synthetic",
+    "term_months": 36,
+    "train_vintages": [
+      2012,
+      2014
+    ],
+    "oot_vintages": [
+      2015,
+      2015
+    ],
+    "reporting_date": "2018-12-31",
+    "n_train": 13529,
+    "n_oot": 11203,
+    "live_loans": 15620
+  },
+  "pd_performance": {
+    "scorecard": {
+      "train (in-time)": {
+        "auc": 0.6466033787672009,
+        "gini": 0.29320675753440173,
+        "ks": 0.21583068515725168,
+        "brier": 0.1271620623111781,
+        "mean_pd": 0.15704438792105763,
+        "observed_dr": 0.15699608248946706,
+        "n": 13529
+      },
+      "oot (hors p\u00e9riode)": {
+        "auc": 0.6234968944831804,
+        "gini": 0.2469937889663607,
+        "ks": 0.18301379724324668,
+        "brier": 0.13853378199849134,
+        "mean_pd": 0.15784470655530033,
+        "observed_dr": 0.17120414174774615,
+        "n": 11203
+      }
+    },
+    "gbm": {
+      "train (in-time)": {
+        "auc": 0.7554135076382232,
+        "gini": 0.5108270152764465,
+        "ks": 0.37295120338239995,
+        "brier": 0.12024324907149961,
+        "mean_pd": 0.1559639086598214,
+        "observed_dr": 0.15699608248946706,
+        "n": 13529
+      },
+      "oot (hors p\u00e9riode)": {
+        "auc": 0.6279237650509892,
+        "gini": 0.25584753010197847,
+        "ks": 0.19032031099528707,
+        "brier": 0.13817740923242058,
+        "mean_pd": 0.1564443063890379,
+        "observed_dr": 0.17120414174774615,
+        "n": 11203
+      }
+    }
+  },
+  "psi": {
+    "score_oot": 0.002512823520150032,
+    "score_live": 0.0031049845826173895
+  },
+  "lgd": {
+    "mean_realized_train": 0.8960645890206218,
+    "n_defaults_train": 2124,
+    "n_defaults_oot": 1918,
+    "oot_mae_model": 0.06872274879072185,
+    "oot_mae_constant": 0.0677307089921311
+  },
+  "ecl_by_stage": [
+    {
+      "stage": 1,
+      "n": 14781.0,
+      "ead": 132208867.61,
+      "ecl": 4374806.98570123,
+      "coverage": 0.03309011766598271
+    },
+    {
+      "stage": 2,
+      "n": 501.0,
+      "ead": 5498632.1,
+      "ecl": 306107.9899114004,
+      "coverage": 0.055669843761942256
+    },
+    {
+      "stage": 3,
+      "n": 338.0,
+      "ead": 4356542.11,
+      "ecl": 3913565.2284913384,
+      "coverage": 0.8983191553475741
+    }
+  ],
+  "ecl_total": 8594480.204103969,
+  "ead_total": 142064041.82,
+  "coverage_total": 0.06049722430812907,
+  "stress": {
+    "scenarios": [
+      {
+        "scenario": "baseline",
+        "weight": 0.5,
+        "unemployment_delta": 0.0,
+        "lgd_addon": 0.0,
+        "ead": 142064041.82000002,
+        "ecl": 8594480.204103969,
+        "coverage": 0.06049722430812906,
+        "ead_stage1": 132208867.61,
+        "ecl_stage1": 4374806.98570123,
+        "ead_stage2": 5498632.1,
+        "ecl_stage2": 306107.9899114004,
+        "ead_stage3": 4356542.11,
+        "ecl_stage3": 3913565.2284913384
+      },
+      {
+        "scenario": "adverse",
+        "weight": 0.3,
+        "unemployment_delta": 2.0,
+        "lgd_addon": 0.05,
+        "ead": 142064041.82000002,
+        "ecl": 10524207.043452878,
+        "coverage": 0.07408072379629609,
+        "ead_stage1": 132208867.61,
+        "ecl_stage1": 5979288.676698144,
+        "ead_stage2": 5498632.1,
+        "ecl_stage2": 413535.04207444435,
+        "ead_stage3": 4356542.11,
+        "ecl_stage3": 4131383.324680289
+      },
+      {
+        "scenario": "severe",
+        "weight": 0.2,
+        "unemployment_delta": 5.0,
+        "lgd_addon": 0.1,
+        "ead": 142064041.82000002,
+        "ecl": 13967332.89257908,
+        "coverage": 0.09831715832973531,
+        "ead_stage1": 130309408.79,
+        "ecl_stage1": 8986803.598647486,
+        "ead_stage2": 7398090.92,
+        "ecl_stage2": 664867.8172873505,
+        "ead_stage3": 4356542.11,
+        "ecl_stage3": 4315661.476644244
+      }
+    ],
+    "weighted_ecl": 10247968.793603664
+  },
+  "feature_psi_top": [
+    {
+      "feature": "fico_mid",
+      "psi": 0.0019498388011976084,
+      "status": "stable"
+    },
+    {
+      "feature": "total_acc",
+      "psi": 0.0017377181755998741,
+      "status": "stable"
+    },
+    {
+      "feature": "revol_util",
+      "psi": 0.0017272386029289959,
+      "status": "stable"
+    },
+    {
+      "feature": "annual_inc",
+      "psi": 0.0015583407352934263,
+      "status": "stable"
+    },
+    {
+      "feature": "loan_to_income",
+      "psi": 0.001516449995297301,
+      "status": "stable"
+    },
+    {
+      "feature": "credit_history_years",
+      "psi": 0.0013930121016181498,
+      "status": "stable"
+    },
+    {
+      "feature": "dti",
+      "psi": 0.001283135660100802,
+      "status": "stable"
+    },
+    {
+      "feature": "loan_amnt",
+      "psi": 0.001059429114767908,
+      "status": "stable"
+    }
+  ],
+  "scorecard": {
+    "selected_features": [
+      "fico_mid",
+      "revol_util",
+      "dti",
+      "purpose",
+      "annual_inc"
+    ],
+    "iv": {
+      "loan_amnt": 0.0034048038687673077,
+      "annual_inc": 0.027650716175508433,
+      "dti": 0.030739188928474555,
+      "delinq_2yrs": 0.010495308764346449,
+      "inq_last_6mths": 0.01619431731627046,
+      "open_acc": 0.006001649597943285,
+      "pub_rec": 0.0005153443191943063,
+      "revol_bal": 0.0017732833826252276,
+      "revol_util": 0.0763133315632478,
+      "total_acc": 0.0041490199229898056,
+      "mort_acc": 0.0010506150578334587,
+      "pub_rec_bankruptcies": 8.610413355705574e-05,
+      "fico_mid": 0.12001657714739825,
+      "credit_history_years": 0.0056710908899758605,
+      "emp_length_years": 0.003748201816197894,
+      "loan_to_income": 0.005798749766159797,
+      "home_ownership": 0.011415354361348776,
+      "verification_status": 0.0036992292961113694,
+      "purpose": 0.0292630487131062
+    },
+    "band_edges": [
+      395.5411333794512,
+      425.22093636091944,
+      456.6513135662291,
+      496.47462079378937
+    ]
+  },
+  "generated_at": "2026-12-15T18:41:24"
+}
